@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Layout IIShayla</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+    .layout-container {
+      width: 1000px;
+      height: 1060px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .layout-container svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .boton-invisible {
+      fill: transparent;
+      cursor: pointer;
+      transition: fill 0.2s ease;
+    }
+    .boton-invisible:hover {
+      fill: rgba(255, 255, 255, 0.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="layout-container">
+    <svg xmlns="http://w3.org" viewBox="0 0 1000 1060">
+      <defs>
+        <filter id="resplandorOriginal" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="3" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+
+        <clipPath id="zonaA">
+          <rect x="0" y="0" width="500" height="530" />
+          <rect x="500" y="530" width="500" height="530" />
+        </clipPath>
+        <clipPath id="zonaB">
+          <rect x="500" y="0" width="500" height="530" />
+          <rect x="0" y="530" width="500" height="530" />
+        </clipPath>
+
+        <linearGradient id="destelloNombre" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="35%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="50%" stop-color="#ffffff" stop-opacity="0.65" />
+          <stop offset="65%" stop-color="#ffffff" stop-opacity="0" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+          <animateTransform 
+            attributeName="gradientTransform" 
+            type="translate" 
+            from="-1.2 0" 
+            to="1.2 0" 
+            dur="4.5s" 
+            repeatCount="indefinite" />
+        </linearGradient>
+
+        <mask id="mascaraLetras">
+          <image href="https://ibb.co" width="1000" height="1060" />
+        </mask>
+      </defs>
+
+      <!-- 1. CAPA DE FONDO Y LAYOUT COMPLETO -->
+      <g id="capa-fondo">
+        <image href="https://ibb.co" width="1000" height="1060" preserveAspectRatio="none" />
+
+        <g id="capa-plumas" style="pointer-events: none;">
+          <animateTransform 
+            attributeName="transform" 
+            type="translate" 
+            values="0 0; 6 -16; 0 0" 
+            dur="5s" 
+            repeatCount="indefinite" 
+            calcMode="spline" 
+            keySplines="0.42 0 0.58 1; 0.42 0 0.58 1" />
+          <image href="https://ibb.co" width="1000" height="1060" />
+        </g>
+
+        <image 
+          href="https://imvu.com" 
+          x="412" 
+          y="206" 
+          width="160" 
+          height="166"
+          preserveAspectRatio="xMidYMid slice" />
+
+        <image href="https://ibb.co" width="1000" height="1060" />
+
+        <g mask="url(#mascaraLetras)" style="pointer-events: none; mix-blend-mode: screen;">
+          <rect x="0" y="0" width="1000" height="260" fill="url(#destelloNombre)" />
+        </g>
+      </g>
+      <!-- 2. ZONAS INTERACTIVAS SOBRE TU MÁQUINA -->
+      <g id="capa-interactiva">
+        <rect x="194" y="541" width="94" height="27" rx="13.5" class="boton-invisible" onclick="mostrarSeccion('bienvenido')" />
+        <rect x="313" y="541" width="86" height="27" rx="13.5" class="boton-invisible" onclick="mostrarSeccion('sobre-mi')" />
+        <rect x="459" y="541" width="86" height="27" rx="13.5" class="boton-invisible" onclick="mostrarSeccion('mensaje')" />
+        <rect x="604" y="541" width="86" height="27" rx="13.5" class="boton-invisible" onclick="mostrarSeccion('amor')" />
+        <rect x="719" y="541" width="87" height="27" rx="13.5" class="boton-invisible" onclick="mostrarSeccion('amigos')" />
+
+        <a href="https://imvu.com" target="_blank">
+          <ellipse cx="170" cy="694" rx="22" ry="9" class="boton-invisible">
+            <title>Añadir a Amigos</title>
+          </ellipse>
+        </a>
+
+        <a href="imvu:StartIM?avatar=IIShayla&fromSite=1" target="_blank">
+          <ellipse cx="838" cy="694" rx="22" ry="9" class="boton-invisible">
+            <title>Chat 3D con IIShayla</title>
+          </ellipse>
+        </a>
+
+        <!-- PANTALLA INTERACTIVA EN EL RECTÁNGULO DEL TECLADO -->
+        <foreignObject x="368" y="598" width="268" height="120">
+          <div xmlns="http://w3.org" id="pantalla-teclado" style="width:100%; height:100%; box-sizing:border-box; padding:8px 10px; font-family:Verdana, sans-serif; font-size:11px; color:#59002d; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#ff4da6 transparent; text-align:center;">
+            <div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">✨ ¡Bienvenid@ a mi perfil de IMVU! ✨</div>
+            <div style="line-height:1.4;">Gracias por pasarte a echar un vistazo. Aquí encontrarás mis mejores fotos, outfits y los ratos que comparto por las salas.<br><br>📌 <b>Un poco sobre mí:</b><br>• <b>Vibe:</b> Chill, buena onda y siempre list@ para conocer gente nueva.<br>• <b>Lo que hago:</b> Fotos, compras, música y pasar el rato en salas.<br>• <b>Estado:</b> Abiert@ a nuevas amistades (y algún regalo de la wishlist 😉).<br><br>🚫 <b>Reglas de mi espacio:</b><br>• <b>Cero drama:</b> Vengo aquí a desconectar.<br>• <b>Respeto ante todo:</b> Trata bien si quieres que te traten igual.<br>• <b>No spam:</b> Evita cadenas o publicidad en el muro.<br><br>💬 ¡Deja tu firma o saludo en los comentarios! 🖤.</div>
+          </div>
+        </foreignObject>
+
+        <!-- REPRODUCTOR DE MÚSICA EN LA BARRA ESPACIADORA -->
+        <foreignObject x="311" y="739" width="380" height="30">
+          <div xmlns="http://w3.org" style="width:100%; height:100%; background:transparent; box-sizing:border-box; padding:0 8px; display:flex; align-items:center; justify-content:space-between; gap:8px; font-family:Verdana, sans-serif; color:#fff; position:relative; overflow:hidden;">
+            <div style="background:#ff4da6; color:#fff; border-radius:10px; padding:1px 6px; font-size:8.5px; font-weight:bold; flex-shrink:0; line-height:1.2; pointer-events:none;">▶</div>
+            <div style="flex-grow:1; overflow:hidden; font-size:9px; font-weight:bold; color:#ffe6f2; white-space:nowrap; pointer-events:none;">
+              <marquee scrollamount="2">✨ Alleh - carita linda ;) ✨</marquee>
+            </div>
+            <div style="position:absolute; left:-86px; top:-88px; width:200px; height:200px; opacity:0.01; z-index:10;">
+              <iframe width="200" height="200" src="https://youtube.com" frameborder="0" allow="autoplay; encrypted-media"></iframe>
+            </div>
+          </div>
+        </foreignObject>
+
+        <!-- SCROLLTEXT EN EL VISOR SUPERIOR DE LA MÁQUINA -->
+        <foreignObject x="380" y="484" width="232" height="31">
+          <div xmlns="http://w3.org" style="width:100%; height:100%; background:transparent; box-sizing:border-box; padding:0 8px; display:flex; align-items:center; font-family:Verdana, sans-serif; color:#ffffff; overflow:hidden; pointer-events:none;">
+            <marquee scrollamount="3" style="width:100%; font-size:11px; font-weight:bold; color:#ffffff; text-shadow:0 1px 3px #59002d, 0 0 5px #b30059; white-space:nowrap;">
+              ✨ Bienvenid@s a mi perfil de IMVU • IIShayla 💖 ✨
+            </marquee>
+          </div>
+        </foreignObject>
+      </g>
+      <!-- 3. CAPA DE ESTRELLAS -->
+      <g id="capa-estrellas" style="pointer-events: none;">
+        <image href="https://ibb.co" width="1000" height="1060" opacity="0.55" />
+        <image href="https://ibb.co" width="1000" height="1060" clip-path="url(#zonaA)" filter="url(#resplandorOriginal)">
+          <animate attributeName="opacity" values="0.1; 1; 0.1" dur="2.2s" begin="0s" repeatCount="indefinite" />
+        </image>
+        <image href="https://ibb.co" width="1000" height="1060" clip-path="url(#zonaB)" filter="url(#resplandorOriginal)">
+          <animate attributeName="opacity" values="0.1; 1; 0.1" dur="2.8s" begin="1.1s" repeatCount="indefinite" />
+        </image>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    var contenidosSecciones = {
+      'bienvenido': '<div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">✨ ¡Bienvenid@ a mi perfil de IMVU! ✨</div><div style="line-height:1.4;">Gracias por pasarte a echar un vistazo. Aquí encontrarás mis mejores fotos, outfits y los ratos que comparto por las salas.<br><br>📌 <b>Un poco sobre mí:</b><br>• <b>Vibe:</b> Chill, buena onda y siempre list@ para conocer gente nueva.<br>• <b>Lo que hago:</b> Fotos, compras, música y pasar el rato en salas.<br>• <b>Estado:</b> Abiert@ a nuevas amistades (y algún regalo de la wishlist 😉).<br><br>🚫 <b>Reglas de mi espacio:</b><br>• <b>Cero drama:</b> Vengo aquí a desconectar.<br>• <b>Respeto ante todo:</b> Trata bien si quieres que te traten igual.<br>• <b>No spam:</b> Evita cadenas o publicidad en el muro.<br><br>💬 ¡Deja tu firma o saludo en los comentarios! 🖤</div>',
+      'sobre-mi': '<div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">🌸 -Dɪᴏ፝֟sᴀღ | Sobre Mí 🌸</div><div style="line-height:1.4;"><b>Nombre:</b> IIShayla 🇪🇸<br><b>En IMVU desde:</b> 19/03/2016 (Veterana ✨)<br><b>Vibe:</b> Tranquila, selectiva y con buena energía.<br><b>Me encanta:</b> Crear outfits, hacer fotos, escuchar buena música y charlar sin dramas.<br><b>Buscando:</b> Amistades reales y buenos ratos por las salas.</div>',
+      'mensaje': '<div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">💌 Envíame un Mensaje 💌</div><div style="line-height:1.4; margin-bottom:6px;">¿Quieres hablar conmigo? ¡Escríbeme directo! (Saluda con educación, los mensajes vacíos se ignoran 😉).</div><a href="https://imvu.com" target="_blank" style="display:inline-block; background:#ff4da6; color:#fff; text-decoration:none; padding:4px 12px; border-radius:12px; font-weight:bold; font-size:10px;">Enviar Mensaje Directo</a>',
+      'amor': '<div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">💋 Mi Estado & Corazón 💋</div><div style="line-height:1.4;"><b>Estado:</b> A mi aire / Sin etiquetas ✨<br><br>Disfrutando de mi paz, de mi gente y sin prisas por nada. Si sumas buena vibra, bienvenid@ seas; si traes drama, mejor sigue de largo. 🌸</div>',
+      'amigos': '<div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">👯‍♀️ Mis Mejores Amigos 👯‍♀️</div><div style="line-height:1.4;">¡Pásate por mi panel de amigos para conocer a mi gente favorita en IMVU! 💖</div>'
+    };
+
+    function mostrarSeccion(seccion) {
+      var pantalla = document.getElementById("pantalla-teclado");
+      if (pantalla && contenidosSecciones[seccion]) {
+        pantalla.innerHTML = contenidosSecciones[seccion];
+        pantalla.scrollTop = 0;
+      }
+    }
+  </script>
+</body>
+</html>
