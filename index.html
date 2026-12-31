@@ -38,15 +38,14 @@
       cursor: url('https://i.ibb.co/nMYBtn1r/hello-kitty-hearts-IIShaila2.png'), pointer !important;
     }
 
-    /* Estilo de las partículas al mover el ratón */
+    /* Estilo de las estrellas destellantes del ratón */
     .kitty-particula {
       position: fixed;
       pointer-events: none;
       z-index: 999999;
-      font-size: 14px;
       user-select: none;
-      animation: flotarYDesvanecer 0.9s ease-out forwards !important;
-      text-shadow: 0 0 6px #ff2a85, 0 0 12px #ffcce5;
+      animation: flotarYDesvanecer 0.95s ease-out forwards !important;
+      filter: drop-shadow(0 0 4px #ff2a85) drop-shadow(0 0 8px #ffb3d9);
     }
 
     @keyframes flotarYDesvanecer {
@@ -56,7 +55,7 @@
       }
       100% {
         opacity: 0;
-        transform: translate(var(--dx), 28px) scale(0.3) rotate(45deg);
+        transform: translate(var(--dx), 26px) scale(0.2) rotate(35deg);
       }
     }
   </style>
@@ -245,22 +244,28 @@
         estiloCursor.textContent = `*, html, body, a, button, .boton-invisible, [onclick] { cursor: ${frames[indiceFrame]} !important; }`;
       }, 350);
 
-      // 2. Partículas al mover el ratón
-      const simbolos = ['💖', '✨', '💕', '🌸', '🤍'];
+      // 2. Partículas de destellos de 4 puntas estilo Estrellas2.png
+      const colores = ['#ffffff', '#ffe6f2', '#ffb3d9', '#ff73b3'];
       let ultimoTiempo = 0;
 
       document.addEventListener('mousemove', function(e) {
         const ahora = Date.now();
-        if (ahora - ultimoTiempo < 45) return;
+        if (ahora - ultimoTiempo < 40) return;
         ultimoTiempo = ahora;
 
-        const particula = document.createElement('span');
+        const particula = document.createElement('div');
         particula.className = 'kitty-particula';
-        particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-        
-        particula.style.left = (e.clientX + 12) + 'px';
-        particula.style.top = (e.clientY + 12) + 'px';
-        
+
+        const tam = Math.floor(Math.random() * 14) + 10;
+        const color = colores[Math.floor(Math.random() * colores.length)];
+
+        particula.style.width = tam + 'px';
+        particula.style.height = tam + 'px';
+        particula.style.left = (e.clientX + 10) + 'px';
+        particula.style.top = (e.clientY + 10) + 'px';
+
+        particula.innerHTML = `<svg viewBox="0 0 24 24" width="${tam}" height="${tam}"><path d="M12 0 C12.4 9.5 14.5 11.6 24 12 C14.5 12.4 12.4 14.5 12 24 C11.6 14.5 9.5 12.4 0 12 C9.5 11.6 11.6 9.5 12 0 Z" fill="${color}"/><circle cx="12" cy="12" r="2.2" fill="#ffffff"/></svg>`;
+
         const desvX = (Math.random() - 0.5) * 35;
         particula.style.setProperty('--dx', desvX + 'px');
 
@@ -268,7 +273,7 @@
 
         setTimeout(() => {
           particula.remove();
-        }, 900);
+        }, 950);
       });
     })();
   </script>
