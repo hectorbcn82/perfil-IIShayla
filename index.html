@@ -23,21 +23,47 @@
     }
     .boton-invisible {
       fill: transparent;
-      cursor: pointer;
       transition: fill 0.2s ease;
     }
     .boton-invisible:hover {
       fill: rgba(255, 255, 255, 0.15);
     }
-  /* Cursor normal en todo el diseño */
-  *, html, body {
-    cursor: url('https://i.ibb.co/4nyG2dPR/hello-kitty-hearts-IIShaila.gif'), auto !important;
-  }
 
-  /* Cursor al pasar por encima de botones invisibles, enlaces y zonas clicables */
-  a, a:hover, button, button:hover, [role="button"], [onclick], .boton-invisible, .boton-invisible:hover {
-    cursor: url('https://i.ibb.co/nMYBtn1r/hello-kitty-hearts-IIShaila2.png'), pointer !important;
-  }
+    /* Animación del cursor de Hello Kitty en todo el diseño y botones */
+    @keyframes kittyAnimada {
+      0%, 49% {
+        cursor: url('https://i.ibb.co/4nyG2dPR/hello-kitty-hearts-IIShaila.gif'), auto !important;
+      }
+      50%, 100% {
+        cursor: url('https://i.ibb.co/nMYBtn1r/hello-kitty-hearts-IIShaila2.png'), auto !important;
+      }
+    }
+
+    *, html, body, a, a:hover, button, button:hover, [role="button"], [onclick], .boton-invisible, .boton-invisible:hover {
+      animation: kittyAnimada 0.7s infinite !important;
+    }
+
+    /* Estilo de las partículas al mover el ratón */
+    .kitty-particula {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999999;
+      font-size: 14px;
+      user-select: none;
+      animation: flotarYDesvanecer 0.9s ease-out forwards !important;
+      text-shadow: 0 0 6px #ff2a85, 0 0 12px #ffcce5;
+    }
+
+    @keyframes flotarYDesvanecer {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--dx), 28px) scale(0.3) rotate(45deg);
+      }
+    }
   </style>
 </head>
 <body>
@@ -110,6 +136,7 @@
           <rect x="0" y="0" width="1000" height="260" fill="url(#destelloNombre)" />
         </g>
       </g>
+
       <!-- 2. ZONAS INTERACTIVAS SOBRE TU MÁQUINA -->
       <g id="capa-interactiva">
         <!-- BOTÓN 1: INICIO -->
@@ -187,7 +214,7 @@
       </g>
     </svg>
   </div>
-
+  
   <script>
     var contenidosSecciones = {
       'inicio': '<div style="font-weight:bold; font-size:12px; color:#b30059; margin-bottom:4px;">✨ ¡Bienvenid@ a mi perfil de IMVU! ✨</div><div style="line-height:1.4;">Gracias por pasarte a echar un vistazo. Aquí encontrarás mis mejores fotos, outfits y los ratos que comparto por las salas.<br><br>📌 <b>Un poco sobre mí:</b><br>• <b>Vibe:</b> Chill, buena onda y siempre list@ para conocer gente nueva.<br>• <b>Lo que hago:</b> Fotos, compras, música y pasar el rato en salas.<br>• <b>Estado:</b> Abiert@ a nuevas amistades (y algún regalo de la wishlist 😉).<br><br>🚫 <b>Reglas de mi espacio:</b><br>• <b>Cero drama:</b> Vengo aquí a desconectar.<br>• <b>Respeto ante todo:</b> Trata bien si quieres que te traten igual.<br>• <b>No spam:</b> Evita cadenas o publicidad en el muro.<br><br>💬 ¡Deja tu firma o saludo en los comentarios! 🖤</div>',
@@ -205,60 +232,35 @@
       }
     }
   </script>
-  <style>
-  .kitty-particula {
-    position: fixed;
-    pointer-events: none; /* Para que no estorben al hacer clic */
-    z-index: 999999;
-    font-size: 14px;
-    user-select: none;
-    animation: flotarYDesvanecer 0.9s ease-out forwards;
-    text-shadow: 0 0 6px #ff2a85, 0 0 12px #ffcce5;
-  }
 
-  @keyframes flotarYDesvanecer {
-    0% {
-      opacity: 1;
-      transform: translate(0, 0) scale(1) rotate(0deg);
-    }
-    100% {
-      opacity: 0;
-      transform: translate(var(--dx), 28px) scale(0.3) rotate(45deg);
-    }
-  }
-</style>
+  <script>
+    (function() {
+      const simbolos = ['💖', '✨', '💕', '🌸', '🤍'];
+      let ultimoTiempo = 0;
 
-<script>
-(function() {
-  const simbolos = ['💖', '✨', '💕', '🌸', '🤍'];
-  let ultimoTiempo = 0;
+      document.addEventListener('mousemove', function(e) {
+        const ahora = Date.now();
+        if (ahora - ultimoTiempo < 45) return;
+        ultimoTiempo = ahora;
 
-  document.addEventListener('mousemove', function(e) {
-    const ahora = Date.now();
-    // Controla cuántas partículas salen (45ms = estela fluida sin lag)
-    if (ahora - ultimoTiempo < 45) return;
-    ultimoTiempo = ahora;
+        const particula = document.createElement('span');
+        particula.className = 'kitty-particula';
+        particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+        
+        particula.style.left = (e.clientX + 12) + 'px';
+        particula.style.top = (e.clientY + 12) + 'px';
+        
+        const desvX = (Math.random() - 0.5) * 35;
+        particula.style.setProperty('--dx', desvX + 'px');
 
-    const particula = document.createElement('span');
-    particula.className = 'kitty-particula';
-    particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
-    
-    // Posición justo al lado de Hello Kitty
-    particula.style.left = (e.clientX + 12) + 'px';
-    particula.style.top = (e.clientY + 12) + 'px';
-    
-    // Desviación lateral aleatoria para que caigan con gracia
-    const desvX = (Math.random() - 0.5) * 35;
-    particula.style.setProperty('--dx', desvX + 'px');
+        document.body.appendChild(particula);
 
-    document.body.appendChild(particula);
-
-    // Borra la partícula cuando termina la animación
-    setTimeout(() => {
-      particula.remove();
-    }, 900);
-  });
-})();
-</script>
+        setTimeout(() => {
+          particula.remove();
+        }, 900);
+      });
+    })();
+  </script>
 </body>
 </html>
+
