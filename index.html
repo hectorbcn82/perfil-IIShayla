@@ -205,5 +205,60 @@
       }
     }
   </script>
+  <style>
+  .kitty-particula {
+    position: fixed;
+    pointer-events: none; /* Para que no estorben al hacer clic */
+    z-index: 999999;
+    font-size: 14px;
+    user-select: none;
+    animation: flotarYDesvanecer 0.9s ease-out forwards;
+    text-shadow: 0 0 6px #ff2a85, 0 0 12px #ffcce5;
+  }
+
+  @keyframes flotarYDesvanecer {
+    0% {
+      opacity: 1;
+      transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--dx), 28px) scale(0.3) rotate(45deg);
+    }
+  }
+</style>
+
+<script>
+(function() {
+  const simbolos = ['💖', '✨', '💕', '🌸', '🤍'];
+  let ultimoTiempo = 0;
+
+  document.addEventListener('mousemove', function(e) {
+    const ahora = Date.now();
+    // Controla cuántas partículas salen (45ms = estela fluida sin lag)
+    if (ahora - ultimoTiempo < 45) return;
+    ultimoTiempo = ahora;
+
+    const particula = document.createElement('span');
+    particula.className = 'kitty-particula';
+    particula.textContent = simbolos[Math.floor(Math.random() * simbolos.length)];
+    
+    // Posición justo al lado de Hello Kitty
+    particula.style.left = (e.clientX + 12) + 'px';
+    particula.style.top = (e.clientY + 12) + 'px';
+    
+    // Desviación lateral aleatoria para que caigan con gracia
+    const desvX = (Math.random() - 0.5) * 35;
+    particula.style.setProperty('--dx', desvX + 'px');
+
+    document.body.appendChild(particula);
+
+    // Borra la partícula cuando termina la animación
+    setTimeout(() => {
+      particula.remove();
+    }, 900);
+  });
+})();
+</script>
 </body>
 </html>
