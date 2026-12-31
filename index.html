@@ -29,18 +29,13 @@
       fill: rgba(255, 255, 255, 0.15);
     }
 
-    /* Animación del cursor de Hello Kitty en todo el diseño y botones */
-    @keyframes kittyAnimada {
-      0%, 49% {
-        cursor: url('https://i.ibb.co/4nyG2dPR/hello-kitty-hearts-IIShaila.gif'), auto !important;
-      }
-      50%, 100% {
-        cursor: url('https://i.ibb.co/nMYBtn1r/hello-kitty-hearts-IIShaila2.png'), auto !important;
-      }
+    /* Cursor fijo base */
+    *, html, body {
+      cursor: url('https://i.ibb.co/4nyG2dPR/hello-kitty-hearts-IIShaila.gif'), auto !important;
     }
 
-    *, html, body, a, a:hover, button, button:hover, [role="button"], [onclick], .boton-invisible, .boton-invisible:hover {
-      animation: kittyAnimada 0.7s infinite !important;
+    a, a:hover, button, button:hover, [role="button"], [onclick], .boton-invisible, .boton-invisible:hover {
+      cursor: url('https://i.ibb.co/nMYBtn1r/hello-kitty-hearts-IIShaila2.png'), pointer !important;
     }
 
     /* Estilo de las partículas al mover el ratón */
@@ -235,6 +230,22 @@
 
   <script>
     (function() {
+      // 1. Animación del cursor de Hello Kitty por JavaScript
+      const frames = [
+        "url('https://i.ibb.co/4nyG2dPR/hello-kitty-hearts-IIShaila.gif'), auto",
+        "url('https://i.ibb.co/nMYBtn1r/hello-kitty-hearts-IIShaila2.png'), auto"
+      ];
+      let indiceFrame = 0;
+
+      const estiloCursor = document.createElement('style');
+      document.head.appendChild(estiloCursor);
+
+      setInterval(() => {
+        indiceFrame = (indiceFrame + 1) % frames.length;
+        estiloCursor.textContent = `*, html, body, a, button, .boton-invisible, [onclick] { cursor: ${frames[indiceFrame]} !important; }`;
+      }, 350);
+
+      // 2. Partículas al mover el ratón
       const simbolos = ['💖', '✨', '💕', '🌸', '🤍'];
       let ultimoTiempo = 0;
 
@@ -263,4 +274,3 @@
   </script>
 </body>
 </html>
-
